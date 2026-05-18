@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Panier | Skin by Nevisse</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cart-container {
+            padding: 60px 6%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .cart-title {
+            font-family: var(--serif);
+            font-size: 32px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+
+        .cart-table th {
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--grey);
+            padding-bottom: 20px;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #f0f0f0;
+            transition: opacity 0.4s ease;
+        }
+
+        .cart-item.removing {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .item-info {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            gap: 20px;
+        }
+
+        .item-img {
+            width: 80px;
+            height: 80px;
+            background: #f7f7f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .item-img img { max-width: 100%; mix-blend-mode: multiply; }
+
+        .item-details h4 {
+            font-family: var(--serif);
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .remove-link {
+            font-size: 11px;
+            color: var(--grey);
+            text-decoration: underline;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+            transition: color 0.2s;
+        }
+
+        .remove-link:hover { color: #c0392b; }
+
+        .cart-summary {
+            background: #fdfdfd;
+            padding: 30px;
+            border: 1px solid #f0f0f0;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .total-line {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #000;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            background: var(--black);
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-size: 13px;
+            margin-top: 25px;
+            transition: opacity 0.3s;
+        }
+
+        .checkout-btn:hover { opacity: 0.8; }
+
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: var(--grey);
+            text-decoration: none;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--grey);
+            display: none;
+        }
+
+        .empty-cart p {
+            font-family: var(--serif);
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            background: none;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .qty-btn:hover { background: #f0f0f0; }
+
+        .qty-value {
+            min-width: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="main-logo">SKIN</span>
+            <span class="sub-logo">BY NEVISSE</span>
+        </div>
+        <div class="header-icons">
+            <a href="shop.html" class="icon-link">Boutique</a>
+        </div>
+    </header>
+
+    <main class="cart-container">
+        <h2 class="cart-title">Votre Panier</h2>
+
+        <div class="empty-cart" id="emptyCart">
+            <p>Votre panier est vide</p>
+            <a href="shop.html" class="shop-btn">DÉCOUVRIR NOS PRODUITS</a>
+        </div>
+
+        <table class="cart-table" id="cartTable" style="display:none;">
+            <thead>
+                <tr>
+                    <th>Produit</th>
+                    <th>Quantité</th>
+                    <th style="text-align: right;">Total</th>
+                </tr>
+            </thead>
+            <tbody id="cartBody"></tbody>
+        </table>
+
+        <div class="cart-summary" id="cartSummary" style="display:none;">
+            <div class="summary-line">
+                <span>Sous-total</span>
+                <span id="subtotal">0 MRU</span>
+            </div>
+            <div class="summary-line">
+                <span>Livraison (Nouakchott)</span>
+                <span id="shipping">100 MRU</span>
+            </div>
+            <div class="total-line summary-line">
+                <span>TOTAL</span>
+                <span id="total">0 MRU</span>
+            </div>
+            <a href="checkout.html" class="checkout-btn">PASSER À LA CAISSE</a>
+            <a href="shop.html" class="continue-shopping">Continuer mes achats</a>
+        </div>
+    </main>
+
+    <script>
+        const SHIPPING = 100;
+
+        function getCart() {
+            try { return JSON.parse(sessionStorage.getItem('nv_cart') || '[]'); }
+            catch(e) { return []; }
+        }
+
+        function saveCart(cart) {
+            try { sessionStorage.setItem('nv_cart', JSON.stringify(cart)); } catch(e) {}
+        }
+
+        function fmt(n) {
+            return n.toLocaleString('fr-FR') + ' MRU';
+        }
+
+        function renderCart() {
+            const cart = getCart();
+            const tbody = document.getElementById('cartBody');
+            tbody.innerHTML = '';
+
+            cart.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = 'cart-item';
+                tr.dataset.id = item.id;
+                tr.innerHTML = `
+                    <td>
+                        <div class="item-info">
+                            <div class="item-img"><img src="${item.img}" alt="${item.name}"></div>
+                            <div class="item-details">
+                                <h4>${item.name}</h4>
+                                <button class="remove-link" onclick="removeItem('${item.id}')">Supprimer</button>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="qty-control">
+                            <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+                            <span class="qty-value">${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                        </div>
+                    </td>
+                    <td style="text-align:right;" class="line-total">${fmt(item.price * item.qty)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            updateTotals(cart);
+        }
+
+        function updateTotals(cart) {
+            cart = cart || getCart();
+            const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const shipping = subtotal > 0 ? SHIPPING : 0;
+
+            document.getElementById('subtotal').textContent = fmt(subtotal);
+            document.getElementById('shipping').textContent = shipping > 0 ? fmt(shipping) : 'Gratuit';
+            document.getElementById('total').textContent = fmt(subtotal + shipping);
+
+            const hasItems = cart.length > 0;
+            document.getElementById('cartTable').style.display = hasItems ? '' : 'none';
+            document.getElementById('cartSummary').style.display = hasItems ? '' : 'none';
+            document.getElementById('emptyCart').style.display = hasItems ? 'none' : 'block';
+        }
+
+        function removeItem(id) {
+            const row = document.querySelector(`[data-id="${id}"]`);
+            if (row) {
+                row.classList.add('removing');
+                setTimeout(() => {
+                    let cart = getCart().filter(i => i.id !== id);
+                    saveCart(cart);
+                    renderCart();
+                }, 400);
+            }
+        }
+
+        function changeQty(id, delta) {
+            let cart = getCart();
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.qty = Math.max(1, item.qty + delta);
+                saveCart(cart);
+                renderCart();
+            }
+        }
+
+        renderCart();
+    </script>
+
+</body>
+</html>

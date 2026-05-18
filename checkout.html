@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de Commande | Skin by Nevisse</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .checkout-container { padding: 60px 6%; max-width: 800px; margin: 0 auto; }
+        .greeting { font-family: var(--serif); font-size: 28px; margin-bottom: 10px; }
+        .status-msg { color: var(--grey); margin-bottom: 40px; border-left: 3px solid var(--gold); padding-left: 15px; }
+        
+        .order-summary-box { border: 1px solid #eee; padding: 30px; margin-bottom: 40px; }
+        .summary-title { font-family: var(--serif); font-size: 20px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .summary-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .summary-table th { text-align: left; font-size: 11px; color: var(--grey); padding-bottom: 10px; border-bottom: 1px solid #eee; }
+        .summary-table td { padding: 15px 0; border-bottom: 1px solid #f9f9f9; font-size: 14px; }
+
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; }
+        .detail-item h4 { font-size: 12px; text-transform: uppercase; margin-bottom: 10px; color: var(--gold); }
+        .detail-item p { font-size: 14px; line-height: 1.6; }
+
+        .whatsapp-link { 
+            display: inline-block; margin-top: 40px; padding: 15px 30px; 
+            background: #25D366; color: #fff; text-decoration: none; 
+            font-weight: bold; border-radius: 5px; 
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="main-logo">SKIN</span>
+            <span class="sub-logo">BY NEVISSE</span>
+        </div>
+        <a href="index.html" class="icon-link" style="font-size: 12px; text-transform: uppercase;">Accueil</a>
+    </header>
+
+    <main class="checkout-container">
+        <h1 class="greeting">Bonjour ,</h1>
+        <p class="status-msg">Nous avons terminé de traiter votre commande. Merci de votre confiance !</p>
+
+        <div class="order-summary-box">
+            <h2 class="summary-title">Résumé de la commande</h2>
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th>PRODUIT</th>
+                        <th>QUANTITÉ</th>
+                        <th style="text-align: right;">PRIX</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Eyeliner Précision</td>
+                        <td>1</td>
+                        <td style="text-align: right;">450 MRU</td>
+                    </tr>
+                    <tr>
+                        <td>Poudre de Soie</td>
+                        <td>1</td>
+                        <td style="text-align: right;">800 MRU</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="text-align: right; line-height: 2;">
+                <p>Sous-total : <strong>1,250 MRU</strong></p>
+                <p>Expédition : <strong>Nouakchott (Gratuit)</strong></p>
+                <p style="font-size: 20px; margin-top: 10px;">Total : <span style="color: var(--gold);">1,250 MRU</span></p>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <h4>Moyen de paiement</h4>
+                    <p>Bankily et Masrvi</p>
+                    <p>Ville : Nouakchott</p>
+                </div>
+                <div class="detail-item">
+                    <h4>Adresse de facturation</h4>
+                    <p></p>
+                    <p></p>
+                    <p></p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <p>Encore merci !</p>
+            <p style="margin-top: 10px;">Contactez-nous sur WhatsApp si vous avez besoin d'aide :</p>
+            <a href="https://wa.me/22222222222" class="whatsapp-link">
+                WHATSAPP 22 22 22 22
+            </a>
+        </div>
+    </main>
+
+</body>
+</html>

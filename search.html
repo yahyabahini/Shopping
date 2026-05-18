@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recherche | Skin by Nevisse</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .search-container {
+            padding: 80px 6% 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .search-form {
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .search-input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid var(--black);
+            padding: 15px 0;
+            font-family: var(--serif);
+            font-size: 28px;
+            outline: none;
+            color: var(--black);
+        }
+
+        .search-input::placeholder {
+            color: #ccc;
+            font-style: italic;
+        }
+
+        .search-submit {
+            position: absolute;
+            right: 0;
+            bottom: 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gold);
+        }
+
+        .trending-section {
+            text-align: left;
+        }
+
+        .trending-section h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--grey);
+            margin-bottom: 25px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .trending-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .trend-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--black);
+            padding: 10px;
+            transition: background 0.3s;
+        }
+
+        .trend-item:hover {
+            background: #f9f9f9;
+        }
+
+        .trend-img {
+            width: 60px;
+            height: 60px;
+            background: #f7f7f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .trend-img img {
+            max-width: 100%;
+            mix-blend-mode: multiply;
+        }
+
+        .trend-info span {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .trend-info small {
+            color: var(--gold);
+            font-size: 12px;
+        }
+
+        .close-search {
+            position: absolute;
+            top: 30px;
+            right: 6%;
+            text-decoration: none;
+            font-size: 30px;
+            color: var(--black);
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="close-search">&times;</a>
+
+    <main class="search-container">
+        <form class="search-form">
+            <input type="text" class="search-input" placeholder="Rechercher un produit..." autofocus>
+            <button type="submit" class="search-submit">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </form>
+
+        <section class="trending-section">
+            <h3>Produits Tendances</h3>
+            <div class="trending-grid">
+                <a href="shop.html" class="trend-item">
+                    <div class="trend-img"><img src="eye-patchess.jpg.jpeg" alt="Patches"></div>
+                    <div class="trend-info">
+                        <span>Eye-conique</span>
+                        <small>1,200 MRU</small>
+                    </div>
+                </a>
+                
+                <a href="shop.html" class="trend-item">
+                    <div class="trend-img"><img src="lipgloss.jpg.jpeg" alt="Gloss"></div>
+                    <div class="trend-info">
+                        <span>Gloss Éclat</span>
+                        <small>350 MRU</small>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
